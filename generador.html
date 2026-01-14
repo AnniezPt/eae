@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Genera tu plan de marketing personalizado con IA en menos de 5 minutos. Gratis para PYMEs y autónomos.">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/generator.css">
+
+    <title>Generador de Plan de Marketing | StrategyAI</title>
+</head>
+
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="generator-header">
+        <div class="container">
+            <a href="index.html" class="navbar-logo">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#667eea" />
+                            <stop offset="100%" style="stop-color:#764ba2" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="20" cy="20" r="18" stroke="url(#logoGradient)" stroke-width="2" fill="none" />
+                    <path d="M20 8 L20 20 L28 26" stroke="url(#logoGradient)" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" fill="none" />
+                    <circle cx="20" cy="20" r="3" fill="url(#logoGradient)" />
+                    <circle cx="12" cy="14" r="2" fill="#ff6b35" />
+                    <circle cx="28" cy="14" r="2" fill="#ff6b35" />
+                    <circle cx="14" cy="28" r="2" fill="#ff6b35" />
+                </svg>
+                <span>Strategy<span class="text-gradient">AI</span></span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ===== MAIN GENERATOR ===== -->
+    <main class="generator-main">
+        <div class="container">
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-steps">
+                    <div class="progress-step active" data-step="1">
+                        <span class="step-number">1</span>
+                        <span class="step-label">Tu negocio</span>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <span class="step-number">2</span>
+                        <span class="step-label">Objetivos</span>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <span class="step-number">3</span>
+                        <span class="step-label">Recursos</span>
+                    </div>
+                    <div class="progress-step" data-step="4">
+                        <span class="step-number">4</span>
+                        <span class="step-label">Tu plan</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Container -->
+            <div class="generator-form-container">
+                <form id="generatorForm">
+
+                    <!-- Step 1: Business Info -->
+                    <div class="form-step active" data-step="1">
+                        <div class="step-header">
+                            <h2>Cuéntanos sobre tu <span class="text-gradient">negocio</span></h2>
+                            <p>Esta información nos ayuda a personalizar tu plan de marketing</p>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="businessName">Nombre de tu negocio *</label>
+                                <input type="text" class="form-input" id="businessName"
+                                    placeholder="Ej: Clínica Dental Sonrisas" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="businessSector">Sector de actividad *</label>
+                                <select class="form-select" id="businessSector" required>
+                                    <option value="">Selecciona tu sector</option>
+                                    <option value="salud">Salud y bienestar</option>
+                                    <option value="retail">Comercio minorista</option>
+                                    <option value="hosteleria">Hostelería y restauración</option>
+                                    <option value="servicios-profesionales">Servicios profesionales</option>
+                                    <option value="tecnologia">Tecnología y software</option>
+                                    <option value="educacion">Educación y formación</option>
+                                    <option value="inmobiliaria">Inmobiliaria</option>
+                                    <option value="turismo">Turismo y viajes</option>
+                                    <option value="belleza">Belleza y estética</option>
+                                    <option value="automocion">Automoción</option>
+                                    <option value="construccion">Construcción y reformas</option>
+                                    <option value="ecommerce">E-commerce</option>
+                                    <option value="fitness">Fitness y deportes</option>
+                                    <option value="legal">Servicios legales</option>
+                                    <option value="finanzas">Finanzas y seguros</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="businessLocation">Ubicación principal *</label>
+                                <select class="form-select" id="businessLocation" required>
+                                    <option value="">Selecciona tu provincia</option>
+                                    <option value="alava">Álava</option>
+                                    <option value="albacete">Albacete</option>
+                                    <option value="alicante">Alicante</option>
+                                    <option value="almeria">Almería</option>
+                                    <option value="asturias">Asturias</option>
+                                    <option value="avila">Ávila</option>
+                                    <option value="badajoz">Badajoz</option>
+                                    <option value="barcelona">Barcelona</option>
+                                    <option value="burgos">Burgos</option>
+                                    <option value="caceres">Cáceres</option>
+                                    <option value="cadiz">Cádiz</option>
+                                    <option value="cantabria">Cantabria</option>
+                                    <option value="castellon">Castellón</option>
+                                    <option value="ciudad-real">Ciudad Real</option>
+                                    <option value="cordoba">Córdoba</option>
+                                    <option value="cuenca">Cuenca</option>
+                                    <option value="girona">Girona</option>
+                                    <option value="granada">Granada</option>
+                                    <option value="guadalajara">Guadalajara</option>
+                                    <option value="guipuzcoa">Guipúzcoa</option>
+                                    <option value="huelva">Huelva</option>
+                                    <option value="huesca">Huesca</option>
+                                    <option value="jaen">Jaén</option>
+                                    <option value="la-coruna">La Coruña</option>
+                                    <option value="la-rioja">La Rioja</option>
+                                    <option value="las-palmas">Las Palmas</option>
+                                    <option value="leon">León</option>
+                                    <option value="lleida">Lleida</option>
+                                    <option value="lugo">Lugo</option>
+                                    <option value="madrid">Madrid</option>
+                                    <option value="malaga">Málaga</option>
+                                    <option value="murcia">Murcia</option>
+                                    <option value="navarra">Navarra</option>
+                                    <option value="ourense">Ourense</option>
+                                    <option value="palencia">Palencia</option>
+                                    <option value="pontevedra">Pontevedra</option>
+                                    <option value="salamanca">Salamanca</option>
+                                    <option value="santa-cruz-tenerife">Santa Cruz de Tenerife</option>
+                                    <option value="segovia">Segovia</option>
+                                    <option value="sevilla">Sevilla</option>
+                                    <option value="soria">Soria</option>
+                                    <option value="tarragona">Tarragona</option>
+                                    <option value="teruel">Teruel</option>
+                                    <option value="toledo">Toledo</option>
+                                    <option value="valencia">Valencia</option>
+                                    <option value="valladolid">Valladolid</option>
+                                    <option value="vizcaya">Vizcaya</option>
+                                    <option value="zamora">Zamora</option>
+                                    <option value="zaragoza">Zaragoza</option>
+                                    <option value="online">Solo online (sin ubicación física)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="businessSize">Tamaño del negocio *</label>
+                                <select class="form-select" id="businessSize" required>
+                                    <option value="">Selecciona una opción</option>
+                                    <option value="autonomo">Autónomo/a (solo yo)</option>
+                                    <option value="micro">Microempresa (2-5 empleados)</option>
+                                    <option value="pequena">Pequeña empresa (6-20 empleados)</option>
+                                    <option value="mediana">Mediana empresa (21-50 empleados)</option>
+                                    <option value="grande">Más de 50 empleados</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label class="form-label" for="businessDescription">Describe brevemente tu
+                                    negocio</label>
+                                <textarea class="form-textarea" id="businessDescription"
+                                    placeholder="¿Qué productos o servicios ofreces? ¿Qué te diferencia de la competencia?"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-primary btn-lg next-step">
+                                Continuar
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Goals -->
+                    <div class="form-step" data-step="2">
+                        <div class="step-header">
+                            <h2>¿Cuáles son tus <span class="text-gradient">objetivos</span>?</h2>
+                            <p>Selecciona los que mejor describan lo que quieres conseguir</p>
+                        </div>
+
+                        <div class="goals-grid">
+                            <label class="goal-card">
+                                <input type="checkbox" name="goals" value="ventas">
+                                <div class="goal-content">
+                                    <span class="goal-icon">💰</span>
+                                    <span class="goal-label">Aumentar ventas</span>
+                                    <span class="goal-description">Quiero vender más productos o servicios</span>
+                                </div>
+                            </label>
+
+                            <label class="goal-card">
+                                <input type="checkbox" name="goals" value="leads">
+                                <div class="goal-content">
+                                    <span class="goal-icon">📧</span>
+                                    <span class="goal-label">Captar leads</span>
+                                    <span class="goal-description">Conseguir datos de potenciales clientes</span>
+                                </div>
+                            </label>
+
+                            <label class="goal-card">
+                                <input type="checkbox" name="goals" value="branding">
+                                <div class="goal-content">
+                                    <span class="goal-icon">✨</span>
+                                    <span class="goal-label">Mejorar marca</span>
+                                    <span class="goal-description">Aumentar el reconocimiento de mi marca</span>
+                                </div>
+                            </label>
+
+                            <label class="goal-card">
+                                <input type="checkbox" name="goals" value="web">
+                                <div class="goal-content">
+                                    <span class="goal-icon">🌐</span>
+                                    <span class="goal-label">Más tráfico web</span>
+                                    <span class="goal-description">Conseguir más visitas a mi página</span>
+                                </div>
+                            </label>
+
+                            <label class="goal-card">
+                                <input type="checkbox" name="goals" value="local">
+                                <div class="goal-content">
+                                    <span class="goal-icon">📍</span>
+                                    <span class="goal-label">Visibilidad local</span>
+                                    <span class="goal-description">Que me encuentren en mi zona</span>
+                                </div>
+                            </label>
+
+                            <label class="goal-card">
+                                <input type="checkbox" name="goals" value="redes">
+                                <div class="goal-content">
+                                    <span class="goal-icon">📱</span>
+                                    <span class="goal-label">Crecer en redes</span>
+                                    <span class="goal-description">Más seguidores y engagement</span>
+                                </div>
+                            </label>
+
+                            <label class="goal-card">
+                                <input type="checkbox" name="goals" value="fidelizar">
+                                <div class="goal-content">
+                                    <span class="goal-icon">❤️</span>
+                                    <span class="goal-label">Fidelizar clientes</span>
+                                    <span class="goal-description">Que mis clientes vuelvan y recomienden</span>
+                                </div>
+                            </label>
+
+                            <label class="goal-card">
+                                <input type="checkbox" name="goals" value="lanzamiento">
+                                <div class="goal-content">
+                                    <span class="goal-icon">🚀</span>
+                                    <span class="goal-label">Lanzar algo nuevo</span>
+                                    <span class="goal-description">Promocionar un nuevo producto o servicio</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="form-group mt-8">
+                            <label class="form-label" for="mainGoal">¿Cuál es tu objetivo principal? *</label>
+                            <textarea class="form-textarea" id="mainGoal"
+                                placeholder="Cuéntanos con más detalle qué quieres conseguir en los próximos 6-12 meses..."
+                                required></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary prev-step">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                                </svg>
+                                Anterior
+                            </button>
+                            <button type="button" class="btn btn-primary btn-lg next-step">
+                                Continuar
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Resources -->
+                    <div class="form-step" data-step="3">
+                        <div class="step-header">
+                            <h2>¿Con qué <span class="text-gradient">recursos</span> cuentas?</h2>
+                            <p>Esto nos ayuda a crear un plan realista para tu situación</p>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="budget">Presupuesto mensual para marketing *</label>
+                                <select class="form-select" id="budget" required>
+                                    <option value="">Selecciona un rango</option>
+                                    <option value="0-100">0€ - 100€ (solo tiempo)</option>
+                                    <option value="100-300">100€ - 300€</option>
+                                    <option value="300-500">300€ - 500€</option>
+                                    <option value="500-1000">500€ - 1.000€</option>
+                                    <option value="1000-2000">1.000€ - 2.000€</option>
+                                    <option value="2000+">Más de 2.000€</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="timeAvailable">Tiempo disponible para marketing</label>
+                                <select class="form-select" id="timeAvailable">
+                                    <option value="">Selecciona una opción</option>
+                                    <option value="1-2h">1-2 horas/semana</option>
+                                    <option value="3-5h">3-5 horas/semana</option>
+                                    <option value="5-10h">5-10 horas/semana</option>
+                                    <option value="10h+">Más de 10 horas/semana</option>
+                                    <option value="equipo">Tengo un equipo dedicado</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label class="form-label">¿Qué canales usas actualmente?</label>
+                                <div class="channels-grid">
+                                    <label class="channel-chip">
+                                        <input type="checkbox" name="channels" value="web">
+                                        <span>🌐 Web propia</span>
+                                    </label>
+                                    <label class="channel-chip">
+                                        <input type="checkbox" name="channels" value="instagram">
+                                        <span>📷 Instagram</span>
+                                    </label>
+                                    <label class="channel-chip">
+                                        <input type="checkbox" name="channels" value="facebook">
+                                        <span>👥 Facebook</span>
+                                    </label>
+                                    <label class="channel-chip">
+                                        <input type="checkbox" name="channels" value="linkedin">
+                                        <span>💼 LinkedIn</span>
+                                    </label>
+                                    <label class="channel-chip">
+                                        <input type="checkbox" name="channels" value="tiktok">
+                                        <span>🎵 TikTok</span>
+                                    </label>
+                                    <label class="channel-chip">
+                                        <input type="checkbox" name="channels" value="youtube">
+                                        <span>🎬 YouTube</span>
+                                    </label>
+                                    <label class="channel-chip">
+                                        <input type="checkbox" name="channels" value="google-ads">
+                                        <span>🔍 Google Ads</span>
+                                    </label>
+                                    <label class="channel-chip">
+                                        <input type="checkbox" name="channels" value="email">
+                                        <span>📧 Email marketing</span>
+                                    </label>
+                                    <label class="channel-chip">
+                                        <input type="checkbox" name="channels" value="whatsapp">
+                                        <span>💬 WhatsApp Business</span>
+                                    </label>
+                                    <label class="channel-chip">
+                                        <input type="checkbox" name="channels" value="google-business">
+                                        <span>📍 Google Business</span>
+                                    </label>
+                                    <label class="channel-chip">
+                                        <input type="checkbox" name="channels" value="ninguno">
+                                        <span>❌ Ninguno todavía</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label class="form-label" for="competitors">¿Quiénes son tus principales
+                                    competidores?</label>
+                                <textarea class="form-textarea" id="competitors"
+                                    placeholder="Nombra 2-3 competidores directos que conozcas (puede ser su nombre o web)..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary prev-step">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                                </svg>
+                                Anterior
+                            </button>
+                            <button type="button" class="btn btn-primary btn-lg next-step">
+                                Generar mi plan
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Generating & Results -->
+                    <div class="form-step" data-step="4">
+                        <!-- Loading State -->
+                        <div class="generating-state" id="generatingState">
+                            <div class="ai-loader">
+                                <div class="ai-brain">
+                                    <svg viewBox="0 0 100 100" class="brain-svg">
+                                        <circle cx="50" cy="50" r="45" class="brain-circle" />
+                                        <circle cx="50" cy="50" r="35" class="brain-circle inner" />
+                                        <circle cx="50" cy="50" r="25" class="brain-circle inner-2" />
+                                    </svg>
+                                    <div class="ai-pulse"></div>
+                                </div>
+                            </div>
+                            <h2>Nuestra IA está analizando <span class="text-gradient">tu negocio</span></h2>
+                            <p class="generating-status" id="generatingStatus">Recopilando información del mercado...
+                            </p>
+                            <div class="generating-tasks">
+                                <div class="task-item" data-task="1">
+                                    <span class="task-icon">⏳</span>
+                                    <span>Analizando tu sector y ubicación</span>
+                                </div>
+                                <div class="task-item" data-task="2">
+                                    <span class="task-icon">⏳</span>
+                                    <span>Estudiando tendencias de mercado</span>
+                                </div>
+                                <div class="task-item" data-task="3">
+                                    <span class="task-icon">⏳</span>
+                                    <span>Diseñando estrategia de canales</span>
+                                </div>
+                                <div class="task-item" data-task="4">
+                                    <span class="task-icon">⏳</span>
+                                    <span>Creando calendario de acciones</span>
+                                </div>
+                                <div class="task-item" data-task="5">
+                                    <span class="task-icon">⏳</span>
+                                    <span>Generando tu plan personalizado</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Results State -->
+                        <div class="results-state hidden" id="resultsState">
+                            <div class="success-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 6L9 17l-5-5" />
+                                </svg>
+                            </div>
+                            <h2>¡Tu plan está <span class="text-gradient">listo</span>!</h2>
+                            <p>Hemos creado un plan de marketing personalizado para <strong id="resultBusinessName">tu
+                                    negocio</strong></p>
+
+                            <div class="result-summary card">
+                                <h3>📋 Resumen de tu plan</h3>
+                                <div class="summary-grid">
+                                    <div class="summary-item">
+                                        <span class="summary-label">Sector</span>
+                                        <span class="summary-value" id="resultSector">-</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="summary-label">Ubicación</span>
+                                        <span class="summary-value" id="resultLocation">-</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="summary-label">Presupuesto</span>
+                                        <span class="summary-value" id="resultBudget">-</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="summary-label">Canales recomendados</span>
+                                        <span class="summary-value" id="resultChannels">-</span>
+                                    </div>
+                                </div>
+
+                                <div class="plan-preview">
+                                    <h4>Tu plan incluye:</h4>
+                                    <ul>
+                                        <li>✅ Análisis de mercado y competencia</li>
+                                        <li>✅ Estrategia de canales personalizada</li>
+                                        <li>✅ Calendario de acciones (3 meses)</li>
+                                        <li>✅ Distribución de presupuesto</li>
+                                        <li>✅ KPIs y métricas de seguimiento</li>
+                                        <li>✅ Plantillas y checklists</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="download-section">
+                                <div class="form-group">
+                                    <label class="form-label" for="downloadEmail">Tu email para recibir el plan
+                                        *</label>
+                                    <input type="email" class="form-input" id="downloadEmail" placeholder="tu@email.com"
+                                        required>
+                                </div>
+
+                                <div class="download-options">
+                                    <button type="button" class="btn btn-primary btn-lg" id="downloadFree">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                                        </svg>
+                                        Descargar gratis (PDF)
+                                    </button>
+
+                                    <div class="or-divider">o</div>
+
+                                    <button type="button" class="btn btn-secondary btn-lg" id="orderPremium">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path
+                                                d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+                                        </svg>
+                                        Recibir en casa (9,90€)
+                                    </button>
+                                </div>
+
+                                <p class="download-note">
+                                    💡 <strong>¿Necesitas ayuda para implementarlo?</strong> Nuestro equipo puede
+                                    ejecutar el plan por ti.
+                                    <a href="#" id="contactImplementation">Solicitar información</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay hidden" id="successModal">
+        <div class="modal-content card">
+            <div class="modal-icon success">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 6L9 17l-5-5" />
+                </svg>
+            </div>
+            <h3>¡Enhorabuena! 🎉</h3>
+            <p>Tu plan de marketing se ha enviado a <strong id="modalEmail">tu email</strong>.</p>
+            <p class="modal-note">Revisa tu bandeja de entrada (y spam) en los próximos minutos.</p>
+            <div class="modal-actions">
+                <a href="index.html" class="btn btn-primary">Volver al inicio</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/generator.js"></script>
+</body>
+
+</html>
